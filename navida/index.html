@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detallito pa ti ❄️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="snow"></div>
+
+    <header>
+        <div class="logo">❄ Detallito de Navidad</div>
+
+    </header>
+
+    <main>
+
+        <!-- PANTALLA 1: BIENVENIDA -->
+        <section class="screen active" id="welcome">
+
+            <div class="stars">✦　✧　✦　✧</div>
+
+            <p class="eyebrow">UNA PEQUEÑA SORPRESA NAVIDEÑA</p>
+
+            <h1>¡AloAlo, <span>Mai</span>! ❄️</h1>
+
+            <p class="description">
+                Esta Navidad tengo este pequeño detalle
+                preparado pa ti.
+            </p>
+
+            <p class="small-text">
+                Espero te guste 
+            </p>
+
+            <button class="main-button"
+                onclick="
+                document.getElementById('welcome').classList.remove('active');
+                document.getElementById('gift').classList.add('active');
+                ">
+                Descubrir mi regalo ✨
+            </button>
+
+            <div class="tree">🎄</div>
+
+            <p class="footer">Hecho con cariño</p>
+
+        </section>
+
+
+        
+        <section class="screen" id="gift">
+
+            <p class="eyebrow">ALGO ESPECIAL PARA TI</p>
+
+            <h2>Un pequeño detalle</h2>
+
+            <p class="description">
+                No es algo que puedas tenerlo nose en fisico jaksd,
+                pero está hecho con musho cariño.
+            </p>
+
+            <div class="gift-area">
+
+                <div class="gift-box" id="giftBox"
+    onclick="
+        this.classList.add('opened');
+        document.getElementById('giftHint').textContent = '¡Tu regalito está listo! 💙';
+        setTimeout(function() {
+            document.getElementById('gift').classList.remove('active');
+            document.getElementById('letter').classList.add('active');
+        }, 1000);
+    ">
+
+                    <div class="gift-lid"></div>
+                    <div class="gift-body"></div>
+                    <div class="gift-ribbon"></div>
+                    <div class="gift-bow">🎀</div>
+
+                </div>
+
+            </div>
+
+            <p id="giftHint" class="small-text">
+                Toca la cajita pa abrirla 🎁
+            </p>
+
+            <button class="text-button"
+                onclick="
+                document.getElementById('gift').classList.remove('active');
+                document.getElementById('welcome').classList.add('active');
+                ">
+                ← Regresar
+            </button>
+
+        </section>
+
+
+    
+        <section class="screen" id="letter">
+
+            <div class="letter-card">
+
+                <div class="letter-icon">💌</div>
+
+                <p class="eyebrow">UNA CARTA PA TI</p>
+
+                <h2>Pa Mai </h2>
+
+                <div class="letter-content">
+
+                    <p>Feliz navidad  ❄️</p>
+
+                    <p>
+                        Quería hacerte un pequeño detallito y,
+                        como no podía darte algo que cueste dinero sabes jaksd,
+                        hize esto para ti.
+                    </p>
+
+                    <p>
+                        Quizás no sea un regalo enorme ni algo
+                        que puedas envolver y tenerlo ahi sabes, pero ueno le puse tiempo
+                        y dedicación para que tuvieras algo en esta navidad
+                        no es la gran cosa pero e algo.
+                    </p>
+
+                    <p>
+                        Gracias por las risas, las conversaciones
+                        y por formar parte de mis días.
+                        Me alegra haberte conocido y espero
+                        que nuestra amistad siga sumando
+                        momentos bonitos.
+                    </p>
+
+                    <p>
+                        Deseo que pases una Navidad preciosa,
+                        que disfrutes muchísimo y que el próximo
+                        año venga cargado de cosas buenas para ti.
+                    </p>
+
+                    <p>
+                        Nunca dejes de sonreír, Mai.
+                    </p>
+
+                    <p class="letter-signature">
+                        Feliz navida q tes bien
+                    </p>
+
+                    <p class="signature">
+                        Con cariño, Ima
+                    </p>
+
+                </div>
+
+            </div>
+
+            <button class="main-button next-button"
+                onclick="
+                document.getElementById('letter').classList.remove('active');
+                document.getElementById('memories').classList.add('active');
+                ">
+                Hay algo más para ti ❄️
+            </button>
+
+        </section>
+
+
+        
+        <section class="screen" id="memories">
+
+            <p class="eyebrow">MAS PEQUEÑOS DETALLES</p>
+
+            <h2>Unas cositas pa ti</h2>
+
+            <p class="description">
+                Hay tres pequeñas sorpresas escondidas.
+                Toca cada una para descubrirlas.
+            </p>
+
+            <div class="snow-messages">
+
+                <button class="snow-card" onclick="
+    document.getElementById('message0').textContent = 'Que estes bien siempre. ✨';
+    this.classList.add('revealed');
+    this.disabled = true;
+">
+    <span>❄️</span>
+    <small>Primera sorpresa</small>
+    <p id="message0">Descubrir</p>
+</button>
+
+                <button class="snow-card" onclick="
+    document.getElementById('message1').textContent = 'Espero que cumplas cada meta que te propongas. ❄️';
+    this.classList.add('revealed');
+    this.disabled = true;
+">
+    <span>❄️</span>
+    <small>Segunda sorpresa</small>
+    <p id="message1">Descubrir</p>
+</button>
+
+                <button class="snow-card" onclick="
+    document.getElementById('message2').textContent = 'Gracias por todo me alegras los dias. 💙';
+    this.classList.add('revealed');
+    this.disabled = true;
+">
+    <span>❄️</span>
+    <small>Tercera sorpresa</small>
+    <p id="message2">Descubrir</p>
+</button>
+
+            </div>
+
+            <p id="messageCounter" class="small-text">
+                0 de 3 sorpresas descubiertas
+            </p>
+
+            <button class="main-button" id="finalButton"
+    onclick="
+        document.getElementById('memories').classList.remove('active');
+        document.getElementById('final').classList.add('active');
+    ">
+    Descubrir la última sorpresa
+</button>
+
+        </section>
+
+
+        <!-- PANTALLA 5: FINAL -->
+        <section class="screen" id="final">
+
+            <p class="eyebrow">UNA ÚLTIMA SORPRESA</p>
+
+            <h2>Un deseo para ti, Mai</h2>
+
+            <div class="snow-globe" onclick="
+    this.classList.remove('shake');
+    void this.offsetWidth;
+    this.classList.add('shake');
+    const mensaje = document.getElementById('globeMessage');
+    const frases = [
+    '¡Gracias por estar ahí para hablar cuando puedas, Mai! 💙',
+    'Eres importante y espero que nunca lo olvides. ✨',
+    'Me alegro mucho de que hayamos vuelto a hablar. ❄️',
+    'No sabemos qué pasará más adelante, pero espero que nunca falten las conversaciones. 🫶',
+    'Tal vez no te lo dije antes, pero te aprecio mucho. 💙',
+    'Espero que siempre estés feliz, pase lo que pase. 🥹'
+];
+
+const indice = Number(this.dataset.toques || 0);
+
+if (mensaje) {
+    mensaje.textContent = frases[indice % frases.length];
+}
+
+this.dataset.toques = indice + 1;
+">
+
+                <div class="globe">
+
+                    <div class="globe-scene">
+                        <span class="globe-tree">🎄</span>
+                        <span class="globe-star">✦</span>
+                        <span class="globe-snow">❄</span>
+                        <span class="globe-snow second">❄</span>
+                    </div>
+
+                </div>
+
+                <div class="globe-base"></div>
+
+            </div>
+            <p id="globeMessage" class="small-text">
+    Toca la bola de nieve para descubrir un deseo mágico ❄️
+</p>
+
+            <p class="description final-message">
+                Que tengas muchos momentos felices
+                y un año lleno de cosas bonitas.
+            </p>
+
+            <h2 class="final-title">¡Feliz Navidad, Mai! ♡</h2>
+
+            <p class="small-text">
+                Gracias por toda tu amistad. ❄️
+            </p>
+
+            <p class="footer">
+                Un pequeño detalle hecho especialmente para ti.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

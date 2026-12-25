@@ -1,0 +1,514 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Montserrat', sans-serif;
+    color: white;
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(ellipse at 50% 85%, #164a78 0%, transparent 55%),
+        linear-gradient(135deg, #061426, #102c4b, #07182d);
+}
+
+header {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    padding: 25px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 20;
+}
+
+.logo {
+    font-size: 14px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+#musicButton {
+    padding: 11px 18px;
+    color: white;
+    border: 1px solid #9bcdf2;
+    border-radius: 30px;
+    background: #ffffff12;
+    cursor: pointer;
+}
+
+main {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.screen {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    padding: 125px 20px 45px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.screen.active {
+    display: flex;
+    animation: aparecer 1s ease;
+}
+
+.stars {
+    color: #bce5ff;
+    font-size: 25px;
+    margin-bottom: 35px;
+    text-shadow: 0 0 15px #9bdcff;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #a9d9ff;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: clamp(42px, 8vw, 85px);
+    font-weight: 300;
+    letter-spacing: -2px;
+    text-shadow: 0 0 35px #a6dfff55;
+}
+
+h1 span {
+    color: #a9dcff;
+}
+
+h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(36px, 6vw, 52px);
+    color: #c6e8ff;
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+
+.description {
+    max-width: 480px;
+    font-size: 14px;
+    line-height: 2;
+    color: #c3d8e9;
+    margin: 20px auto;
+    font-weight: 300;
+}
+
+.small-text {
+    color: #91b8d9;
+    font-size: 12px;
+    margin: 20px 0;
+}
+
+.main-button {
+    padding: 16px 32px;
+    border: 1px solid #d7efff;
+    border-radius: 35px;
+    background: linear-gradient(120deg, #d7edff, #8bc9f3);
+    color: #102a45;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.main-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 30px #9bdcff88;
+}
+
+.main-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.text-button {
+    border: none;
+    background: none;
+    color: #9bcdf2;
+    cursor: pointer;
+    margin-top: 25px;
+    padding: 10px;
+}
+
+.tree {
+    font-size: 75px;
+    margin-top: 30px;
+    filter: drop-shadow(0 0 20px #9bdcff66);
+    animation: flotar 3s ease-in-out infinite;
+}
+
+.footer {
+    margin-top: 30px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #83a9c8;
+}
+
+/* CAJA DE REGALO */
+
+.gift-area {
+    height: 240px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.gift-box {
+    position: relative;
+    width: 150px;
+    height: 130px;
+    cursor: pointer;
+    animation: flotar 3s ease-in-out infinite;
+}
+
+.gift-body {
+    position: absolute;
+    bottom: 0;
+    width: 150px;
+    height: 105px;
+    border-radius: 8px;
+    background: linear-gradient(120deg, #76b9ed, #b9e3ff);
+    box-shadow: 0 15px 40px #0005;
+}
+
+.gift-lid {
+    position: absolute;
+    z-index: 2;
+    top: 12px;
+    left: -8px;
+    width: 166px;
+    height: 32px;
+    border-radius: 7px;
+    background: linear-gradient(120deg, #d9efff, #83c5f3);
+    transition: transform 0.8s ease;
+}
+
+.gift-ribbon {
+    position: absolute;
+    z-index: 3;
+    left: 62px;
+    top: 13px;
+    width: 27px;
+    height: 117px;
+    background: #f3f8ff;
+}
+
+.gift-bow {
+    position: absolute;
+    z-index: 4;
+    top: -35px;
+    left: 50px;
+    font-size: 45px;
+    transition: transform 0.8s ease;
+}
+
+.gift-box.opened .gift-lid {
+    transform: translate(35px, -75px) rotate(25deg);
+}
+
+.gift-box.opened .gift-bow {
+    transform: translate(40px, -65px) rotate(30deg);
+}
+
+/* CARTA */
+
+.letter-card {
+    width: min(550px, 100%);
+    padding: 35px;
+    border: 1px solid #a9d9ff66;
+    border-radius: 25px;
+    background: #ffffff0c;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 50px #8bcfff22;
+}
+
+.letter-icon {
+    font-size: 48px;
+    margin-bottom: 18px;
+}
+
+.letter-content {
+    color: #d5eaff;
+    font-size: 13px;
+    line-height: 2;
+    text-align: left;
+}
+
+.letter-content p {
+    margin-bottom: 15px;
+}
+
+.letter-content .letter-signature {
+    color: #b8e2ff;
+    font-weight: 600;
+}
+
+.signature {
+    font-family: 'Great Vibes', cursive;
+    font-size: 30px;
+    text-align: right;
+    color: #a9d9ff;
+}
+
+.next-button {
+    margin-top: 25px;
+}
+
+/* MENSAJES */
+
+.snow-messages {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 30px 0;
+}
+
+.snow-card {
+    width: 145px;
+    min-height: 160px;
+    border: 1px solid #9bcdf266;
+    border-radius: 18px;
+    color: white;
+    background: #ffffff0d;
+    cursor: pointer;
+    transition: 0.3s;
+    padding: 15px;
+}
+
+.snow-card:hover {
+    transform: translateY(-8px);
+    background: #ffffff1c;
+    box-shadow: 0 0 25px #9bcdf233;
+}
+
+.snow-card span {
+    display: block;
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.snow-card small {
+    color: #a9d9ff;
+    font-size: 10px;
+}
+
+.snow-card p {
+    font-size: 12px;
+    margin-top: 10px;
+    line-height: 1.5;
+}
+
+/* BOLA DE NIEVE */
+
+.snow-globe {
+    cursor: pointer;
+    transition: transform 0.4s;
+    margin: 20px 0;
+}
+
+.snow-globe:hover {
+    transform: scale(1.05);
+}
+
+.globe {
+    width: 190px;
+    height: 190px;
+    border: 2px solid #b8e4ff;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 25%, #c4e9ff44, #ffffff08 65%);
+    box-shadow: 0 0 35px #9bdcff55, inset 0 0 25px #d3efff22;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.globe-scene {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.globe-tree {
+    font-size: 80px;
+    margin-top: 35px;
+    filter: drop-shadow(0 0 12px #a9dfff);
+}
+
+.globe-star {
+    position: absolute;
+    top: 28px;
+    color: #e7f7ff;
+    font-size: 28px;
+}
+
+.globe-snow {
+    position: absolute;
+    top: 20px;
+    left: 35px;
+    animation: caerNieve 3s linear infinite;
+}
+
+.globe-snow.second {
+    left: 140px;
+    animation-delay: 1.5s;
+}
+
+.globe-base {
+    width: 130px;
+    height: 30px;
+    margin: -3px auto 0;
+    border-radius: 8px 8px 18px 18px;
+    background: linear-gradient(90deg, #487eaa, #b7dfff, #487eaa);
+    box-shadow: 0 10px 25px #0005;
+}
+
+.shake {
+    animation: agitar 0.5s ease;
+}
+
+.final-title {
+    margin-top: 15px;
+}
+
+.final-message {
+    max-width: 400px;
+}
+
+/* NIEVE GENERAL */
+
+.snowflake {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    user-select: none;
+    animation: caerNieveGeneral linear infinite;
+    z-index: 5;
+}
+
+@keyframes caerNieveGeneral {
+    to {
+        transform: translateY(110vh) translateX(40px);
+    }
+}
+
+@keyframes caerNieve {
+    to {
+        transform: translateY(150px);
+        opacity: 0;
+    }
+}
+
+@keyframes flotar {
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes agitar {
+    25% { transform: rotate(-7deg); }
+    50% { transform: rotate(7deg); }
+    75% { transform: rotate(-5deg); }
+    100% { transform: rotate(0); }
+}
+
+/* MÓVILES */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 18px;
+    }
+
+    .logo {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    #musicButton {
+        font-size: 10px;
+        padding: 9px 12px;
+    }
+
+    .letter-card {
+        padding: 25px 20px;
+    }
+
+    .letter-content {
+        font-size: 12px;
+    }
+
+    .snow-card {
+        width: 135px;
+    }
+
+}
+
+/* CORRECCIÓN DE CLICS */
+#snow {
+    pointer-events: none;
+}
+
+#snow .snowflake {
+    pointer-events: none;
+}
+
+header,
+main,
+button,
+.gift-box,
+.snow-globe {
+    position: relative;
+}
+
+header,
+main {
+    z-index: 2;
+}
+
+button,
+.gift-box,
+.snow-globe {
+    cursor: pointer;
+}
+
+/* ASEGURAR QUE LAS PANTALLAS SE MUESTREN */
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: flex;
+}
